@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Anton", "Arial Narrow", sans-serif;
+  --font-body: "Space Grotesk", "Trebuchet MS", sans-serif;
+  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+
+  --color-ink: #0b090d;
+  --color-coal: #141017;
+  --color-soot: #1d1620;
+  --color-line: #2d2432;
+  --color-bone: #ece3d4;
+  --color-ash: #93897b;
+  --color-coral: #ff4e2a;
+  --color-ember: #ff8a5c;
+  --color-ice: #7fe0d0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--color-ink);
+  color: var(--color-bone);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+[id] {
+  scroll-margin-top: 92px;
+}
+::selection {
+  background: var(--color-coral);
+  color: var(--color-ink);
+}
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--color-ink); }
+::-webkit-scrollbar-thumb { background: var(--color-line); border: 2px solid var(--color-ink); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-coral); }
+
+/* ---------- reusable components ---------- */
+.label { @apply font-mono text-[10px] tracking-[0.22em] uppercase text-ash; }
+.field {
+  @apply w-full bg-soot border border-line px-3.5 py-2.5 text-sm text-bone outline-none transition-colors placeholder:text-ash/50 focus:border-coral;
+}
+.btn { @apply inline-flex items-center justify-center gap-2 font-mono text-[11px] tracking-[0.18em] uppercase px-5 py-3 transition-all duration-300 cursor-pointer select-none; }
+.btn-coral { @apply bg-coral text-ink hover:bg-ember active:translate-y-px; }
+.btn-ghost { @apply border border-line text-bone hover:border-coral hover:text-coral; }
+.btn-ice { @apply border border-ice/40 text-ice hover:bg-ice hover:text-ink; }
+.chip { @apply font-mono text-[10px] tracking-[0.16em] uppercase px-3 py-1.5 border border-line text-ash cursor-pointer transition-colors hover:border-bone hover:text-bone; }
+.chip-on { @apply border-coral text-coral bg-coral/10; }
+
+/* ---------- signature effects ---------- */
+.grain {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grainShift 1.2s steps(4) infinite;
+}
+@keyframes grainShift {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-1.5%, 1%); }
+  50% { transform: translate(1%, -1.5%); }
+  75% { transform: translate(-1%, -1%); }
+  100% { transform: translate(0, 0); }
+}
+
+.ken { animation: ken 18s ease-in-out infinite alternate; will-change: transform; }
+@keyframes ken {
+  from { transform: scale(1.02) translateY(0); }
+  to { transform: scale(1.12) translateY(-2%); }
+}
+
+.marquee { display: flex; overflow: hidden; }
+.marquee-track { display: flex; width: max-content; animation: marquee var(--marquee-dur, 34s) linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.in { opacity: 1; transform: none; }
+
+.eq { display: flex; align-items: flex-end; gap: 2.5px; height: 15px; }
+.eq i { width: 3px; background: currentColor; height: 30%; animation: eq 0.9s ease-in-out infinite alternate; }
+.eq i:nth-child(2) { animation-delay: 0.15s; }
+.eq i:nth-child(3) { animation-delay: 0.3s; }
+.eq i:nth-child(4) { animation-delay: 0.45s; }
+.eq i:nth-child(5) { animation-delay: 0.6s; }
+.eq.paused i { animation-play-state: paused; height: 22%; }
+@keyframes eq { from { height: 18%; } to { height: 100%; } }
+
+.blink { animation: blink 1.5s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: 0.2; } }
+
+.spin-slow { animation: spinSlow 18s linear infinite; }
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+
+.floaty { animation: floaty 6s ease-in-out infinite; }
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+
+.toast-in { animation: toastIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes toastIn { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: none; } }
+
+.pop-in { animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes popIn { from { opacity: 0; transform: scale(0.965) translateY(10px); } to { opacity: 1; transform: none; } }
+
+.slide-up { animation: slideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes slideUp { from { transform: translateY(110%); } to { transform: translateY(0); } }
+
+.u-line {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: left calc(100% - 1px);
+  transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  padding-bottom: 3px;
+}
+.u-line:hover, .u-line.active { background-size: 100% 1px; }
+
+.text-outline { color: transparent; -webkit-text-stroke: 1px rgba(236, 227, 212, 0.3); }
+.text-outline-coral { color: transparent; -webkit-text-stroke: 1.5px var(--color-coral); }
+
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 3px);
+}
+
+.corner::before, .corner::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--color-coral);
+  border-style: solid;
+  z-index: 2;
+}
+.corner::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+.corner::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .marquee-track { animation: none !important; }
+  .ken { animation: none !important; }
+  .grain { animation: none !important; }
+}
